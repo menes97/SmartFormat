@@ -47,7 +47,7 @@ internal static class TimeSpanFormatOptionsConverter
 
     public static TimeSpanFormatOptions Parse(string formatString)
     {
-        formatString = formatString.ToLower();
+        formatString = formatString.ToLowerInvariant();
 
         var t = TimeSpanFormatOptions.None;
         foreach (Match m in parser.Matches(formatString))

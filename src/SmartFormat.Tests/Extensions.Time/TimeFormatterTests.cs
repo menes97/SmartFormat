@@ -41,6 +41,14 @@ public class TimeFormatterTests
     }
 
     [Test]
+    [SetCulture("tr-TR")]
+    public void Uppercase_Time_Options_Work_Under_Turkish_Culture()
+    {
+        var actual = GetFormatter().Format("{2:time(en):DAYS MILLISECONDS FILL}", GetArgs());
+        Assert.That(actual, Is.EqualTo("2 hours 0 minutes 2 seconds 0 milliseconds"));
+    }
+
+    [Test]
     public void UseTimeFormatter_WithUnsupportedLanguage()
     {
         var smart = GetFormatter();
